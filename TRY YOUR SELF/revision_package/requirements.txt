@@ -1,0 +1,15 @@
+# Camera-ready study (rev_*.py) and the stage*.py files they import.
+# Verified with Python 3.12, PennyLane 0.45.1, pennylane-lightning 0.45.0, pyqubo 1.5.0, dwave-neal 0.6.0,
+# OR-Tools 9.15, SciPy 1.18 (and with the current Google Colab image).
+numpy
+scipy
+matplotlib
+networkx            # imported at the top of stage1_setup.py
+pennylane
+pennylane-lightning
+pyqubo
+dwave-neal
+ortools
+torch               # Linux, smaller download:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+simulated-bifurcation
+# scikit-learn      # only for the archived stage9_clustering.py (original submission)
