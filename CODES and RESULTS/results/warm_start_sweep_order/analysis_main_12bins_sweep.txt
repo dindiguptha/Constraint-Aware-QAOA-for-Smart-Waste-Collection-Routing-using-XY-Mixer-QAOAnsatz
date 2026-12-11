@@ -1,0 +1,113 @@
+=== MAIN STUDY ANALYSIS: 12 bins, 30 instances (/tmp/repo_update/results/warm_start_sweep_order/results_main_12bins.jsonl) ===
+capacity 150 kg, fill range (0.6, 0.8), traffic=on (1.0, 2.0), p=2, init=fixed, optimiser=adam
+trips: 91 total, sizes {1: 1, 3: 1, 4: 89}; mean trips per instance 3.03
+instances with >=1 quantum trip (>= 3 bins): 30
+
+======================================================================
+1. RELIABILITY OF THE CIRCUITS (exact probabilities, paired by instance)
+======================================================================
+Two definitions of 'feasible' (both exact probabilities):
+  DECODED = the paper's definition (the original decoders accept the sample as a valid route;
+            for Std QAOA they silently ignore extra 1s in a position, so this is lenient)
+  STRICT  = the bitstring is a permutation matrix (satisfies every QUBO constraint)
+
+Feasibility, DECODED (paper definition)  (n = 30 instances)
+  Std QAOA: mean 2.451%  SD 0.373   |   QAOAnsatz: mean 30.598%  SD 17.455
+  mean paired difference (QAOAnsatz - Std QAOA): 28.147%   ratio of means: 12.48x
+  paired t-test:      t = 8.775, p = 1.173e-09
+  Wilcoxon signed-rank: W = 0.0, p = 1.863e-09
+  bootstrap 95% CI of mean difference (resampling instances): [22.122, 34.589]%
+  effect size (Cohen's d_z): 1.60
+  QAOAnsatz higher in 30/30 instances (sign test p = 1.863e-09)
+
+Feasibility, STRICT  (n = 30 instances)
+  Std QAOA: mean 0.079%  SD 0.169   |   QAOAnsatz: mean 30.598%  SD 17.455
+  mean paired difference (QAOAnsatz - Std QAOA): 30.520%   ratio of means: 389.17x
+  paired t-test:      t = 9.555, p = 1.833e-10
+  Wilcoxon signed-rank: W = 0.0, p = 1.863e-09
+  bootstrap 95% CI of mean difference (resampling instances): [24.540, 36.952]%
+  effect size (Cohen's d_z): 1.74
+  QAOAnsatz higher in 30/30 instances (sign test p = 1.863e-09)
+
+Probability of sampling an OPTIMAL route (decoded)  (n = 30 instances)
+  Std QAOA: mean 0.251%  SD 0.341   |   QAOAnsatz: mean 16.734%  SD 17.520
+  mean paired difference (QAOAnsatz - Std QAOA): 16.483%   ratio of means: 66.68x
+  paired t-test:      t = 5.141, p = 1.715e-05
+  Wilcoxon signed-rank: W = 3.0, p = 9.313e-09
+  bootstrap 95% CI of mean difference (resampling instances): [10.716, 23.184]%
+  effect size (Cohen's d_z): 0.94
+  QAOAnsatz higher in 28/30 instances (sign test p = 8.680e-07)
+
+Row constraint held (exact prob.): Std QAOA 0.66%   QAOAnsatz 100.00%   (XY mixer should be 100% by construction)
+
+======================================================================
+2. IS IT BETTER THAN RANDOM SAMPLING?  (important for interpreting the 5x claim)
+======================================================================
+Std QAOA searches all 2^(k^2) bitstrings; QAOAnsatz only the k^k states that already satisfy the row
+constraint. So even a RANDOM sample from the QAOAnsatz space is far more often feasible. Compare each
+circuit against random sampling of its own space:
+
+Feasibility (decoded), Std QAOA: Std QAOA vs uniform random sampling of ITS OWN search space
+  observed mean 2.451%   random-sampling baseline 2.422%   enrichment 1.01x
+  Wilcoxon (observed vs baseline, paired): p = 4.522e-01  [observed higher in 16/30 instances]
+
+Feasibility (decoded), QAOAnsatz: QAOAnsatz vs uniform random sampling of ITS OWN search space
+  observed mean 30.598%   random-sampling baseline 9.518%   enrichment 3.21x
+  Wilcoxon (observed vs baseline, paired): p = 9.313e-09  [observed higher in 29/30 instances]
+
+Feasibility (strict), Std QAOA: Std QAOA vs uniform random sampling of ITS OWN search space
+  observed mean 0.079%   random-sampling baseline 0.049%   enrichment 1.60x
+  Wilcoxon (observed vs baseline, paired): p = 5.055e-04  [observed higher in 21/30 instances]
+
+P(optimal, decoded), Std QAOA: Std QAOA vs uniform random sampling of ITS OWN search space
+  observed mean 0.251%   random-sampling baseline 0.228%   enrichment 1.10x
+  Wilcoxon (observed vs baseline, paired): p = 3.931e-01  [observed higher in 12/30 instances]
+
+P(optimal, decoded), QAOAnsatz: QAOAnsatz vs uniform random sampling of ITS OWN search space
+  observed mean 16.734%   random-sampling baseline 0.855%   enrichment 19.57x
+  Wilcoxon (observed vs baseline, paired): p = 2.349e-06  [observed higher in 24/30 instances]
+
+Best-of-500-shots equals the trip optimum (paper-style 'best route found'): Std QAOA 58.9% of trips, QAOAnsatz 86.7% of trips
+
+======================================================================
+2b. IS THE QAOAnsatz START STATE INFORMATIVE?
+======================================================================
+trip order given to the circuits: sweep (older file)
+QAOAnsatz starts from the identity permutation of the trip's bin list. If that route is already
+optimal, a circuit that barely moves away from its start looks 'good'. Random order: 8.3% (2 of 24).
+start-state route already optimal in 35/90 quantum trips = 38.9%
+  QAOAnsatz P(optimal) on those trips: 41.04%  (n=35)
+  QAOAnsatz P(optimal) on all other trips: 1.27%  (n=55)  -> 1.48x random sampling
+
+======================================================================
+3. SOLUTION QUALITY (total route cost, whole instance)
+======================================================================
+gap = (cost - reference)/reference, reference = exact CVRP optimum
+method                                       n  mean gap   median      max  = sweep+exact  failed trips
+Exact CVRP optimum (subset DP)              30     0.00%    0.00%    0.00%            47%             0
+OR-Tools (fast)                             30     4.35%    2.80%   21.94%            17%             0
+OR-Tools (GLS 1s)                           30     1.23%    0.12%    7.17%            27%             0
+Sweep split + exact trips                   30     2.12%    0.29%    8.80%           100%             0
+Sweep split + nearest neighbour             30     7.90%    7.31%   18.92%             3%             0
+Sweep split + Simulated Bifurcation         30     2.12%    0.29%    8.80%           100%             0
+Sweep split + Standard QAOA                 30     6.95%    6.02%   16.93%            17%             0
+Sweep split + QAOAnsatz                     30     3.01%    2.11%    8.90%            63%             0
+'= sweep+exact' = share of instances where the method found the best possible ordering for the SAME trips.
+The gap of 'Sweep split + exact trips' alone is the loss caused by the classical split (partition loss);
+any extra gap of a method below it is sequencing loss. A quantum solver can never beat 'sweep + exact'.
+
+======================================================================
+4. RUNTIME (wall clock per instance, seconds; CPU statevector SIMULATION for the quantum rows)
+======================================================================
+method                                        median s      mean s
+Exact CVRP optimum (subset DP)                  0.0661      0.0662
+OR-Tools (fast)                                 0.0270      0.0276
+OR-Tools (GLS 1s)                               1.0006      1.0007
+Sweep split + exact trips                       0.0030      0.0031
+Sweep split + nearest neighbour                 0.0029      0.0029
+Sweep split + Simulated Bifurcation             0.7571      0.7632
+Sweep split + Standard QAOA                    52.6131     51.9853
+Sweep split + QAOAnsatz                        36.2494     35.6774
+
+median circuit TRAINING time per trip: 12.88 s (the classical exact search for the same trip takes microseconds)
+Simulation cost grows as 2^(k^2): statevector memory = 16 * 2^(k^2) bytes -> k=3: 0.00781 MiB, k=4: 1 MiB, k=5: 512 MiB, k=6: 1 TiB.

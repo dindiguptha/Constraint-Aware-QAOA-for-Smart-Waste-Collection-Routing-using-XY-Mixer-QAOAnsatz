@@ -1,0 +1,24 @@
+ABLATION: 10 four-bin instances, exact sampling probabilities, paired by instance
+feasibility = DECODED (paper definition). Random-sampling baselines in each circuit's own space:
+  Std QAOA: feas 2.34% (strict 0.037%), P(opt) 0.195%;   QAOAnsatz: feas 9.375%, P(opt) 0.78%
+NOTE: QAOAnsatz starts in a basis state, so its first cost layer is only a global phase;
+      at p=1 the output distribution depends on the mixer angle alone.
+
+optimiser init    p | Std feas% Ans feas%  ratio  Wilcoxon p | Std Popt% Ans Popt% Ans/base Std/rand
+----------------------------------------------------------------------------------------------------
+adam      fixed   1 |     2.250    14.202    6.3    1.95e-03 |    0.1790    0.6802     0.87x    0.96x   (n=10)
+adam      fixed   2 |     2.155    10.847    5.0    1.95e-03 |    0.1630    1.2448     1.59x    0.92x   (n=10)
+adam      fixed   3 |     2.228     7.914    3.6    1.95e-03 |    0.2044    0.8387     1.07x    0.95x   (n=10)
+adam      random  1 |     2.421    40.028   16.5    1.95e-03 |    0.2146    0.2860     0.37x    1.03x   (n=10)
+adam      random  2 |     2.236    10.066    4.5    1.95e-03 |    0.1852    1.2485     1.60x    0.95x   (n=10)
+adam      random  3 |     2.320     6.573    2.8    1.95e-03 |    0.2084    0.7596     0.97x    0.99x   (n=10)
+cobyla    fixed   1 |     2.329    14.094    6.1    1.95e-03 |    0.1962    0.6715     0.86x    0.99x   (n=10)
+cobyla    fixed   2 |     2.545    10.172    4.0    1.95e-03 |    0.2403    0.8980     1.15x    1.09x   (n=10)
+cobyla    fixed   3 |     2.484     7.024    2.8    1.95e-03 |    0.1937    0.7104     0.91x    1.06x   (n=10)
+cobyla    random  1 |     2.673    14.094    5.3    1.95e-03 |    0.2607    0.6716     0.86x    1.14x   (n=10)
+cobyla    random  2 |     2.071    19.012    9.2    1.95e-03 |    0.1458   11.0942    14.20x    0.88x   (n=10)
+cobyla    random  3 |     2.319     6.068    2.6    1.95e-03 |    0.2238    1.1058     1.42x    0.99x   (n=10)
+
+reading guide: 'ratio' = QAOAnsatz feasibility / Std QAOA feasibility; 'Ans/base' = QAOAnsatz P(optimal)
+divided by the P(optimal) of random sampling inside its own space (1.0x = no better than random);
+'Std/rand' = Std QAOA decoded feasibility / the 2.34% a uniformly random bitstring already gets.

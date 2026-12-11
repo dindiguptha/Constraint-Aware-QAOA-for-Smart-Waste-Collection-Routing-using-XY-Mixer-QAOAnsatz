@@ -1,0 +1,14 @@
+--- 8 bins: 60 quantum trips
+  QAOAnsatz P(optimal) per trip: median 0.90%  (random baseline 0.78%), trips above 5%: 17%, above 20%: 12%
+  normalized excess cost of valid routes: Std QAOA mean 0.99, QAOAnsatz mean 0.61
+--- 12 bins: 90 quantum trips
+  QAOAnsatz P(optimal) per trip: median 1.12%  (random baseline 0.85%), trips above 5%: 22%, above 20%: 11%
+  normalized excess cost of valid routes: Std QAOA mean 0.99, QAOAnsatz mean 0.58
+
+Table IV: all methods on the 149 four-bin trips
+method                     gap %  optimal %  no valid   median s
+Exact (brute force)         0.00      100.0         0  0.0001229
+Nearest neighbor            6.18       43.0         0  2.703e-05
+Simulated Bifurcation       0.00       99.3         1     0.8292
+Standard QAOA               4.04       59.7         0      70.88
+QAOAnsatz                   0.44       90.6         0      49.77

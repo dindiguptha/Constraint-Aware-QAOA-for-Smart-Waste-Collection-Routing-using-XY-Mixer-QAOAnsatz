@@ -1,0 +1,15 @@
+Comparing results/camera_ready  (A)  with  results/replication_kaggle  (B)
+
+8 bins (30 instances): same instances and trips: True
+  largest circuit-metric difference (percentage points): {'p_feas_dec': 0.0, 'p_opt_dec': 0.0, 'p_feas': 0.0, 'p_opt': 0.0, 'e_final': 0.0}
+  best-of-500 routes that differ: 0; Simulated Bifurcation failures A/B: [1, 1], largest SB cost difference 3.6e-15
+  exact CVRP: largest difference 0.0e+00; OR-Tools GLS costs that differ: 0 of 30 []
+  median QAOAnsatz time per instance: A 100.3 s, B 95.3 s
+
+12 bins (30 instances): same instances and trips: True
+  largest circuit-metric difference (percentage points): {'p_feas_dec': 0.0, 'p_opt_dec': 0.0, 'p_feas': 0.0, 'p_opt': 0.0, 'e_final': 0.0}
+  best-of-500 routes that differ: 0; Simulated Bifurcation failures A/B: [0, 0], largest SB cost difference 3.6e-15
+  exact CVRP: largest difference 0.0e+00; OR-Tools GLS costs that differ: 1 of 30 [(5001, 55.56259393626955, 56.24075369534567)]
+  median QAOAnsatz time per instance: A 147.9 s, B 141.2 s
+
+ablation (240 runs): same runs: True; largest difference of decoded feasibility 0.0e+00 pp, of optimal-route probability 0.0e+00 pp
